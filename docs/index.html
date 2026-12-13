@@ -3,68 +3,177 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="description" content="WordQuest 單字複習、閃卡與測驗" />
-    <meta name="theme-color" content="#16324f" />
+    <meta name="description" content="WordQuest 單字探險 — 聽力、拼字、語意長期複習網站" />
+    <meta name="theme-color" content="#0f766e" />
     <title>WordQuest｜單字探險</title>
     <link rel="stylesheet" href="./styles.css" />
   </head>
   <body>
+    <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
     <div class="page-shell">
       <header class="site-header">
-        <button class="brand" id="brandButton" type="button" aria-label="回到教材選擇">
+        <button class="brand" id="brandButton" type="button" aria-label="回到單字探險首頁">
           <span class="brand-mark" aria-hidden="true">WQ</span>
           <span>
             <strong>WordQuest</strong>
-            <small>讓每個單字，都有被記住的機會</small>
+            <small>聽力 · 拼字 · 語意 單字探險</small>
           </span>
         </button>
-        <button class="ghost-button danger-text" id="clearProgressButton" type="button">清除學習紀錄</button>
+        <div class="header-tools">
+          <button class="tool-pill" id="headerSfxButton" type="button" aria-pressed="true" title="切換遊戲音效">🔊 音效開</button>
+          <details class="backup-menu" id="backupMenu">
+            <summary class="tool-pill">💾 紀錄</summary>
+            <div class="backup-popover">
+              <p class="backup-note">進度保存在本機瀏覽器，換裝置可先匯出備份。</p>
+              <button class="secondary-button wide" id="exportProgressButton" type="button">⬇ 匯出學習紀錄 (JSON)</button>
+              <button class="secondary-button wide" id="importProgressButton" type="button">⬆ 匯入學習紀錄</button>
+              <hr />
+              <button class="ghost-button danger-text wide" id="clearProgressButton" type="button">清除所有學習紀錄</button>
+            </div>
+          </details>
+          <input id="importFileInput" type="file" accept="application/json,.json" hidden />
+        </div>
       </header>
 
       <main>
         <section id="libraryScreen" class="screen" aria-labelledby="libraryTitle">
-          <div class="hero">
-            <div class="hero-copy">
-              <p class="eyebrow">YOUR WORD ADVENTURE</p>
-              <h1 id="libraryTitle">今天，想從哪一本開始？</h1>
-              <p>選一本，或把多本教材混在一起。慢慢看、翻翻卡，再用小測驗把單字真正記起來。</p>
-              <div class="hero-actions">
-                <button class="primary-button" id="startStudyButton" type="button" disabled>選好教材，開始複習</button>
-                <button class="text-button" id="selectAllButton" type="button">一次選擇全部</button>
+          <div class="quest-hero">
+            <div class="adventurer-card">
+              <div class="adventurer-top">
+                <div class="adventurer-badge" id="adventurerBadge" aria-hidden="true"></div>
+                <div class="adventurer-meta">
+                  <div class="level-row">
+                    <span class="level-pill" id="levelPill">Lv.1</span>
+                    <strong class="level-title" id="levelTitle">單字見習生</strong>
+                  </div>
+                  <div class="xp-bar-wrap">
+                    <div class="xp-track"><span id="xpBarFill" style="width:0%"></span></div>
+                    <small id="xpLabel">0 XP · 距離升級還差 120 XP</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="quest-stats-strip">
+                <div class="stat-pill streak-pill">
+                  <span class="stat-icon" aria-hidden="true">🔥</span>
+                  <div>
+                    <strong id="streakCount">0 天</strong>
+                    <small>連續探險</small>
+                  </div>
+                </div>
+                <div class="stat-pill daily-pill">
+                  <span class="stat-icon" aria-hidden="true">🎯</span>
+                  <div class="daily-stat-body">
+                    <div class="daily-stat-head">
+                      <strong id="dailyGoalText">0 / 15 題</strong>
+                      <small>今日目標</small>
+                    </div>
+                    <div class="mini-track"><span id="dailyGoalFill" style="width:0%"></span></div>
+                  </div>
+                </div>
+                <div class="stat-pill pool-pill">
+                  <span class="stat-icon" aria-hidden="true">📚</span>
+                  <div>
+                    <strong id="totalWordCount">—</strong>
+                    <small>總題庫</small>
+                  </div>
+                </div>
+              </div>
+
+              <div class="skill-meters" aria-label="三項能力熟練度">
+                <div class="skill-meter">
+                  <div class="skill-meter-head"><span>🎧 聽力</span><strong id="skillListeningVal">尚無紀錄</strong></div>
+                  <div class="mini-track listening"><span id="skillListeningBar" style="width:0%"></span></div>
+                </div>
+                <div class="skill-meter">
+                  <div class="skill-meter-head"><span>⌨️ 拼字</span><strong id="skillSpellingVal">尚無紀錄</strong></div>
+                  <div class="mini-track spelling"><span id="skillSpellingBar" style="width:0%"></span></div>
+                </div>
+                <div class="skill-meter">
+                  <div class="skill-meter-head"><span>💡 語意</span><strong id="skillMeaningVal">尚無紀錄</strong></div>
+                  <div class="mini-track meaning"><span id="skillMeaningBar" style="width:0%"></span></div>
+                </div>
               </div>
             </div>
-            <div class="hero-score" aria-label="教材資料摘要">
-              <span>目前收錄</span>
-              <strong id="totalWordCount">—</strong>
-              <span>個單字與片語</span>
-              <div class="score-orbit one"></div>
-              <div class="score-orbit two"></div>
+
+            <div class="today-quest-card" id="todayQuestCard">
+              <p class="eyebrow">DAILY ADVENTURE</p>
+              <h1 id="libraryTitle">今天的單字探險準備好了！</h1>
+              <p class="quest-desc" id="dailyQuestSummary">設定目前學到的進度，系統會自動複習這之前的單字。</p>
+              <div class="due-badges" id="dueBadges">
+                <span class="due-chip urgent">到期複習 <strong id="dueCountVal">0</strong></span>
+                <span class="due-chip warn">待加強 <strong id="reviewCountVal">0</strong></span>
+                <span class="due-chip ok">已學複習池 <strong id="frontierCountVal">0</strong></span>
+              </div>
+              <button class="primary-button quest-launch-btn" id="startDailyQuestButton" type="button">
+                🚀 開始今日探險（15 題）
+              </button>
+              <div class="quick-skill-row" aria-label="進度以前快速特訓">
+                <button class="quick-skill-btn listening" data-quick-focus="listening" type="button">🎧 聽力特訓</button>
+                <button class="quick-skill-btn spelling" data-quick-focus="spelling" type="button">⌨️ 拼字特訓</button>
+                <button class="quick-skill-btn meaning" data-quick-focus="meaning" type="button">💡 語意特訓</button>
+                <button class="quick-skill-btn flash" id="quickFrontierFlashButton" type="button">🃏 純聽力閃卡</button>
+              </div>
             </div>
           </div>
+
+          <section class="frontier-card" id="frontierCard" aria-labelledby="frontierHeading">
+            <div class="frontier-header">
+              <div>
+                <p class="eyebrow">MY PROGRESS MAP</p>
+                <h2 id="frontierHeading">📍 我現在學到哪裡了？</h2>
+              </div>
+              <span class="frontier-pill" id="frontierScopeBadge">尚未設定進度</span>
+            </div>
+            <p class="frontier-help">設定目前課堂進度後，「今日探險」與上方快速特訓會自動以<strong>這個進度以前</strong>學過的單字為主，幫助你不斷複習舊內容。</p>
+            <div class="frontier-controls">
+              <label class="frontier-field">
+                <span>目前教材</span>
+                <select id="frontierBook"></select>
+              </label>
+              <label class="frontier-field">
+                <span>目前學期</span>
+                <select id="frontierSemester"></select>
+              </label>
+              <label class="frontier-field">
+                <span>目前課次</span>
+                <select id="frontierClass"></select>
+              </label>
+              <label class="frontier-toggle">
+                <input id="frontierIncludeEarlier" type="checkbox" checked />
+                <span>一併複習更早冊數的舊單字</span>
+              </label>
+            </div>
+          </section>
 
           <div class="section-heading">
             <div>
               <p class="eyebrow">BOOKSHELF</p>
-              <h2>選擇教材</h2>
+              <h2>自選教材與關卡書架</h2>
             </div>
-            <p id="selectionSummary">尚未選擇教材</p>
+            <div class="bookshelf-actions">
+              <p id="selectionSummary">點選教材卡片可自訂範圍複習</p>
+              <button class="text-button" id="selectAllButton" type="button">一次選擇全部</button>
+              <button class="primary-button compact-btn" id="startStudyButton" type="button" disabled>進入所選教材</button>
+            </div>
           </div>
           <div id="bookGrid" class="book-grid" aria-live="polite"></div>
 
           <aside class="privacy-note">
-            <span aria-hidden="true">●</span>
+            <span aria-hidden="true">🛡️</span>
             <div>
-              <strong>不登入，也不追蹤你</strong>
-              <p>熟悉度與測驗紀錄只留在這台裝置的瀏覽器中。</p>
+              <strong>不需登入，純靜態瀏覽器運作</strong>
+              <p>所有等級、XP、熟悉度與複習排程只保存在這台裝置中，也可隨時由右上角「紀錄」匯出備份。</p>
             </div>
           </aside>
         </section>
 
         <section id="studyScreen" class="screen" hidden aria-labelledby="studyTitle">
           <div class="study-topbar">
-            <button class="back-button" id="backButton" type="button" aria-label="返回教材選擇">←</button>
+            <button class="back-button" id="backButton" type="button" aria-label="返回單字探險首頁">←</button>
             <div>
-              <p class="eyebrow">NOW STUDYING</p>
+              <p class="eyebrow">NOW EXPLORING</p>
               <h1 id="studyTitle">單字探險</h1>
               <p id="activeBooksLabel"></p>
             </div>
@@ -75,14 +184,14 @@
           </div>
 
           <nav class="mode-tabs" aria-label="學習模式">
-            <button class="mode-tab is-active" data-mode="review" type="button"><span>01</span>單字複習</button>
-            <button class="mode-tab" data-mode="flashcards" type="button"><span>02</span>閃卡練習</button>
-            <button class="mode-tab" data-mode="quiz" type="button"><span>03</span>單字測驗</button>
+            <button class="mode-tab is-active" data-mode="review" type="button"><span>01</span>📖 單字複習</button>
+            <button class="mode-tab" data-mode="flashcards" type="button"><span>02</span>🃏 閃卡練習</button>
+            <button class="mode-tab" data-mode="quiz" type="button"><span>03</span>⚔️ 闖關測驗</button>
           </nav>
 
           <details class="filter-panel">
             <summary>
-              <span>分別調整每份教材</span>
+              <span>🎯 細部調整每份教材（學期 / 單元 / 課次）</span>
               <span id="filterSummary">全部教材內容</span>
             </summary>
             <div id="filterGroups" class="filter-groups"></div>
@@ -92,17 +201,24 @@
             <div class="panel-heading">
               <div>
                 <p class="eyebrow">VOCABULARY REVIEW</p>
-                <h2 id="reviewHeading">先看懂，再記住</h2>
+                <h2 id="reviewHeading">先聽懂、看懂，再挑戰</h2>
               </div>
-              <label class="search-field">
-                <span class="sr-only">搜尋英文或中文</span>
-                <input id="searchInput" type="search" placeholder="搜尋英文或中文…" autocomplete="off" />
-              </label>
+              <div class="review-tools">
+                <div class="rate-switch" data-rate-group="review" aria-label="發音語速">
+                  <button data-rate="0.7" type="button">慢 0.7x</button>
+                  <button class="is-active" data-rate="0.9" type="button">標準</button>
+                  <button data-rate="1.05" type="button">自然</button>
+                </div>
+                <label class="search-field">
+                  <span class="sr-only">搜尋英文或中文</span>
+                  <input id="searchInput" type="search" placeholder="搜尋英文或中文…" autocomplete="off" />
+                </label>
+              </div>
             </div>
             <div class="segmented-control" id="masteryFilters" aria-label="熟悉度篩選">
               <button class="is-active" data-status="all" type="button">全部</button>
+              <button data-status="due" type="button">待加強 / 到期</button>
               <button data-status="mastered" type="button">已熟悉</button>
-              <button data-status="review" type="button">待加強</button>
             </div>
             <p class="result-count" id="reviewResultCount"></p>
             <div id="wordList" class="word-list"></div>
@@ -126,8 +242,9 @@
               <div class="flashcard-setting-grid">
                 <label class="setup-field">卡片正面
                   <select id="flashcardFront">
-                    <option value="english">英文</option>
-                    <option value="chinese">中文</option>
+                    <option value="english">英文（看字聽音 → 翻中文）</option>
+                    <option value="chinese">中文（看中文 → 翻英文聽音）</option>
+                    <option value="audio">🎧 純聽力（只播聲音 → 翻英文與中文）</option>
                   </select>
                 </label>
                 <fieldset class="setup-field">
@@ -135,6 +252,7 @@
                   <div class="setup-choice" id="flashcardOrderOptions">
                     <button class="is-active" data-order="ordered" type="button">依教材順序</button>
                     <button data-order="random" type="button">隨機排列</button>
+                    <button data-order="weak" type="button">優先待加強</button>
                   </div>
                 </fieldset>
               </div>
@@ -150,8 +268,8 @@
             <div id="quizSetup">
               <div class="panel-heading">
                 <div>
-                  <p class="eyebrow">QUICK QUIZ</p>
-                  <h2 id="quizHeading">準備好，來試試看</h2>
+                  <p class="eyebrow">QUEST QUIZ</p>
+                  <h2 id="quizHeading">選擇關卡模式，開始挑戰！</h2>
                 </div>
               </div>
               <div class="quiz-intro-grid">
@@ -161,25 +279,44 @@
                     <strong id="quizSetupCount">0 筆可測驗</strong>
                     <p id="quizSetupScope"></p>
                   </div>
-                  <h3>這回想做幾題？</h3>
+
+                  <h3>想練哪一種能力？</h3>
+                  <div class="quiz-focus-options" id="quizFocusOptions">
+                    <button class="is-active" data-focus="smart" type="button">✨ 綜合（智慧配題）</button>
+                    <button data-focus="listening" type="button">🎧 專練聽力</button>
+                    <button data-focus="spelling" type="button">⌨️ 專練拼字</button>
+                    <button data-focus="meaning" type="button">💡 專練語意</button>
+                    <button data-focus="due" type="button">🔥 只練到期與錯題</button>
+                  </div>
+
+                  <h3>這回想挑戰幾題？</h3>
                   <div class="quiz-size-options" id="quizSizeOptions">
                     <button class="is-active" data-size="10" type="button"><strong>10</strong><span>快速暖身</span></button>
-                    <button data-size="20" type="button"><strong>20</strong><span>完整練習</span></button>
-                    <button data-size="all" type="button"><strong>全部</strong><span>挑戰目前範圍</span></button>
+                    <button data-size="15" type="button"><strong>15</strong><span>每日推薦</span></button>
+                    <button data-size="20" type="button"><strong>20</strong><span>深度闖關</span></button>
+                    <button data-size="all" type="button"><strong>全部</strong><span>全範圍挑戰</span></button>
                   </div>
-                  <label class="quiz-speech-setting" id="quizSpeechSetting">
-                    <input id="quizSpeechToggle" type="checkbox" checked />
-                    <span class="toggle-track" aria-hidden="true"><span></span></span>
-                    <span>
-                      <strong>加入發音題</strong>
-                      <small>混合聽音選字與英文聽寫</small>
-                    </span>
-                  </label>
-                  <button class="primary-button wide" id="startQuizButton" type="button">開始測驗</button>
+
+                  <div class="quiz-audio-row">
+                    <label class="quiz-speech-setting" id="quizSpeechSetting">
+                      <input id="quizSpeechToggle" type="checkbox" checked />
+                      <span class="toggle-track" aria-hidden="true"><span></span></span>
+                      <span>
+                        <strong>加入發音題</strong>
+                        <small>混合聽音選英、聽英選中與英文聽寫</small>
+                      </span>
+                    </label>
+                    <div class="rate-switch" data-rate-group="quiz" aria-label="測驗語速">
+                      <button data-rate="0.7" type="button">慢 0.7x</button>
+                      <button class="is-active" data-rate="0.9" type="button">標準</button>
+                      <button data-rate="1.05" type="button">自然</button>
+                    </div>
+                  </div>
+                  <button class="primary-button wide" id="startQuizButton" type="button">⚔️ 開始闖關</button>
                 </div>
                 <div class="quiz-types-card">
                   <p class="eyebrow">QUESTION TYPES</p>
-                  <h3>依目前教材自動混合題型</h3>
+                  <h3>本次會出現的題型</h3>
                   <ul id="quizTypeList"></ul>
                   <p class="speech-warning" id="speechWarning" hidden>此瀏覽器不支援語音，將自動改用文字題。</p>
                 </div>
@@ -192,35 +329,47 @@
       </main>
 
       <footer>
-        <span>WordQuest</span>
-        <span>資料只保存在你的瀏覽器</span>
+        <span>WordQuest 單字探險</span>
+        <span>純靜態網頁 · 學習進度保存在本機瀏覽器</span>
       </footer>
     </div>
 
     <section id="focusSession" class="focus-session" hidden aria-label="專注學習工作階段">
       <header class="focus-header">
         <button id="exitFocusButton" class="focus-icon-button" type="button" aria-label="離開學習工作階段">←</button>
-        <strong id="focusSessionTitle">閃卡</strong>
-        <span id="focusSessionProgress" class="focus-session-progress">1 / 1</span>
-        <details id="focusMenu" class="focus-menu">
-          <summary aria-label="更多學習選項">⋯</summary>
-          <div class="focus-menu-popover">
-            <strong id="focusScopeTitle">目前範圍</strong>
-            <p id="focusScopeDetail"></p>
-            <p id="flashcardMasteryLabel"></p>
-            <button id="reviewAgainButton" class="text-button" type="button">只練待加強</button>
-            <button id="restartFocusButton" class="secondary-button" type="button">重新開始</button>
-          </div>
-        </details>
+        <div class="focus-title-group">
+          <strong id="focusSessionTitle">閃卡</strong>
+          <span id="comboBadge" class="combo-badge" hidden>🔥 2 連擊</span>
+        </div>
+        <div class="focus-right-tools">
+          <span id="focusSessionProgress" class="focus-session-progress">1 / 1</span>
+          <button id="focusRateButton" class="focus-chip-btn" type="button" title="切換語速">0.9x</button>
+          <button id="focusSfxButton" class="focus-chip-btn" type="button" title="切換音效">🔊</button>
+          <details id="focusMenu" class="focus-menu">
+            <summary aria-label="更多學習選項">⋯</summary>
+            <div class="focus-menu-popover">
+              <strong id="focusScopeTitle">目前範圍</strong>
+              <p id="focusScopeDetail"></p>
+              <p id="flashcardMasteryLabel"></p>
+              <button id="reviewAgainButton" class="text-button" type="button">只練待加強</button>
+              <button id="restartFocusButton" class="secondary-button" type="button">重新開始</button>
+            </div>
+          </details>
+        </div>
       </header>
 
       <main class="focus-main">
+        <div id="xpFloat" class="xp-float" aria-hidden="true">+10 XP</div>
+
         <div id="focusFlashcards" class="focus-pane flashcard-focus-pane" hidden>
           <div class="progress-track focus-progress-track"><span id="flashcardProgressBar"></span></div>
           <div id="flashcardStage" class="flashcard-stage">
             <div class="flashcard-viewport">
               <button id="flashcard" class="flashcard" type="button" aria-label="翻開閃卡">
                 <span class="card-kicker" id="flashcardKicker">ENGLISH</span>
+                <span class="audio-wave" id="flashcardWave" hidden aria-hidden="true">
+                  <i></i><i></i><i></i><i></i><i></i>
+                </span>
                 <strong id="flashcardMain">hello</strong>
                 <span id="flashcardSub">點一下翻面</span>
                 <span class="card-detail" id="flashcardDetail"></span>
@@ -248,18 +397,41 @@
               <span id="questionType">英 → 中</span>
               <span id="questionSource" hidden></span>
             </div>
-            <button id="questionSpeechButton" class="question-speech" type="button" hidden>播放題目發音</button>
+            <div class="question-speech-row">
+              <button id="questionSpeechButton" class="question-speech" type="button" hidden>🔊 播放題目發音</button>
+              <button id="dictationHintButton" class="dictation-hint-btn" type="button" hidden>💡 看中文提示</button>
+            </div>
             <h3 id="questionPrompt" tabindex="-1"></h3>
+            <p id="dictationChineseHint" class="dictation-chinese-hint" hidden></p>
             <div id="answerArea"></div>
             <div id="answerFeedback" class="answer-feedback" aria-live="polite"></div>
-            <button class="primary-button wide" id="nextQuestionButton" type="button" hidden>下一題</button>
+            <form id="correctionBox" class="correction-box" hidden>
+              <label for="correctionInput">⚡ 訂正挑戰：照著正確拼字再打一次（完成 +3 XP）</label>
+              <div class="correction-row">
+                <input id="correctionInput" type="text" autocomplete="off" spellcheck="false" placeholder="輸入正確英文拼字…" />
+                <button class="primary-button" type="submit">確認訂正</button>
+              </div>
+              <small id="correctionHint" class="correction-hint"></small>
+            </form>
+            <button class="primary-button wide" id="nextQuestionButton" type="button" hidden>下一題 →</button>
           </article>
         </div>
       </main>
     </section>
 
+    <div id="celebrationOverlay" class="celebration-overlay" hidden role="dialog" aria-modal="true" aria-labelledby="celebrationTitle">
+      <div class="celebration-card">
+        <div class="celebration-badge" id="celebrationBadge" aria-hidden="true">🏆</div>
+        <p class="eyebrow" id="celebrationEyebrow">ACHIEVEMENT UNLOCKED</p>
+        <h2 id="celebrationTitle">太棒了！</h2>
+        <p id="celebrationDesc"></p>
+        <button class="primary-button wide" id="closeCelebrationButton" type="button">繼續冒險！</button>
+      </div>
+    </div>
+
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
     <script src="./vocabulary-data.js"></script>
+    <script src="./learning-engine.js"></script>
     <script src="./app.js"></script>
   </body>
 </html>
