@@ -1,36 +1,36 @@
 @import url("https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Noto+Sans+TC:wght@400;500;700;800&display=swap");
 
 :root {
-  --ink: #16263f;
-  --ink-soft: #54667d;
-  --paper: #f7fbff;
+  --ink: #17324d;
+  --ink-soft: #5f7083;
+  --paper: #fffdf7;
   --card: #ffffff;
-  --cream: #eef5ff;
-  --line: #dbe6f3;
-  --teal: #0d9488;
-  --teal-dark: #0f766e;
-  --teal-soft: #ccfbf1;
+  --cream: #f4f1e8;
+  --line: #e2e6e1;
+  --teal: #0f8b83;
+  --teal-dark: #0a6b65;
+  --teal-soft: #dcf5f2;
   --blue: #2563eb;
   --blue-dark: #1d4ed8;
-  --blue-soft: #dbeafe;
+  --blue-soft: #e0edff;
   --purple: #7c3aed;
   --purple-dark: #6d28d9;
-  --purple-soft: #ede9fe;
+  --purple-soft: #efeafd;
   --amber: #f59e0b;
   --amber-dark: #d97706;
   --amber-soft: #fef3c7;
-  --coral: #f97316;
-  --coral-dark: #c2410c;
-  --coral-soft: #ffedd5;
+  --coral: #f06d50;
+  --coral-dark: #c94e33;
+  --coral-soft: #fdeae4;
   --green: #10b981;
   --green-dark: #047857;
-  --green-soft: #d1fae5;
+  --green-soft: #daf6eb;
   --red: #ef4444;
   --red-dark: #b91c1c;
   --red-soft: #fee2e2;
   --radius: 22px;
-  --shadow: 0 14px 36px rgba(22, 38, 63, 0.08);
-  --shadow-lg: 0 22px 48px rgba(22, 38, 63, 0.14);
+  --shadow: 0 10px 30px rgba(23, 50, 77, 0.06);
+  --shadow-lg: 0 18px 42px rgba(23, 50, 77, 0.11);
 }
 
 * { box-sizing: border-box; }
@@ -221,116 +221,119 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
   text-transform: uppercase;
 }
 
-/* Quest Hero (Home Dashboard) */
-.quest-hero {
-  display: grid;
-  grid-template-columns: 1.05fr 1fr;
-  gap: 20px;
-  margin-bottom: 22px;
-}
-
-.adventurer-card, .today-quest-card, .frontier-card {
-  background: var(--card);
-  border: 2px solid var(--line);
-  border-radius: var(--radius);
-  padding: 22px;
-  box-shadow: var(--shadow);
-}
-
-.adventurer-card {
-  display: flex;
-  flex-direction: column;
-  gap: 18px;
-  background: linear-gradient(160deg, #ffffff 60%, #f0f9ff 100%);
-}
-
-.adventurer-top {
+/* Compact Status Strip & Collapsible Drawers */
+.status-strip {
   display: flex;
   align-items: center;
-  gap: 16px;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding: 10px 14px;
+  margin-bottom: 14px;
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.85);
+  border: 1.5px solid var(--line);
 }
 
-.adventurer-badge {
-  width: 72px;
-  height: 72px;
+.status-profile-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  text-align: left;
+}
+
+.adventurer-badge-sm {
+  width: 38px;
+  height: 38px;
   flex: none;
-  border-radius: 22px;
+  border-radius: 12px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, #fef3c7, #fde68a);
-  border: 3px solid #f59e0b;
-  box-shadow: 0 6px 0 #d97706;
+  background: var(--amber-soft);
+  border: 1.5px solid #fcd34d;
 }
-.adventurer-badge svg { width: 44px; height: 44px; }
+.adventurer-badge-sm svg { width: 26px; height: 26px; }
 
-.adventurer-meta { flex: 1; min-width: 0; }
-.level-row { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.status-level-info { display: flex; flex-direction: column; gap: 4px; }
+.level-line { display: flex; align-items: center; gap: 7px; font-size: 14px; }
 .level-pill {
-  display: inline-block;
-  padding: 4px 12px;
+  padding: 2px 9px;
   border-radius: 999px;
   background: var(--ink);
   color: #fde68a;
-  font: 700 14px/1.2 "Fredoka", sans-serif;
-}
-.level-title {
-  font-size: 20px;
-  font-weight: 800;
-  color: var(--ink);
+  font: 700 12px/1.2 "Fredoka", sans-serif;
 }
 
-.xp-bar-wrap { margin-top: 10px; }
-.xp-track {
-  height: 12px;
+.xp-track-sm {
+  display: block;
+  width: 128px;
+  height: 6px;
   border-radius: 999px;
-  background: #e2ecf7;
+  background: #e5e9e4;
   overflow: hidden;
-  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.08);
 }
-.xp-track span {
+.xp-track-sm span {
   display: block;
   height: 100%;
   border-radius: 999px;
-  background: linear-gradient(90deg, #f59e0b, #fbbf24, #f97316);
-  transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  background: linear-gradient(90deg, #f59e0b, #f97316);
+  transition: width 0.4s ease;
 }
-.xp-bar-wrap small {
-  display: block;
-  margin-top: 5px;
+
+.status-chips {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.mini-stat-chip {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-size: 13px;
+  background: var(--cream);
+  color: var(--ink);
+  white-space: nowrap;
+}
+.mini-stat-chip.streak { background: #fff5eb; color: var(--coral-dark); }
+.mini-stat-chip.goal { background: var(--green-soft); color: var(--green-dark); }
+.stats-toggle-link { font-size: 13px; padding: 5px 10px; }
+
+.collapsible-drawer {
+  padding: 16px 20px;
+  margin-bottom: 16px;
+  border-radius: 18px;
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  box-shadow: var(--shadow);
+  display: grid;
+  gap: 12px;
+}
+.drawer-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  color: var(--ink-soft);
+}
+.daily-progress-bar-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font-size: 12px;
   font-weight: 700;
   color: var(--ink-soft);
 }
-
-.quest-stats-strip {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 10px;
-}
-
-.stat-pill {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 12px;
-  border-radius: 16px;
-  border: 2px solid var(--line);
-  background: #f8fbff;
-}
-.stat-icon { font-size: 22px; line-height: 1; }
-.stat-pill strong { display: block; font-size: 16px; font-weight: 800; line-height: 1.2; }
-.stat-pill small { display: block; font-size: 11px; color: var(--ink-soft); font-weight: 600; }
-.streak-pill { background: #fff7ed; border-color: #fed7aa; }
-.streak-pill strong { color: var(--coral-dark); }
-.daily-pill { background: #ecfdf5; border-color: #a7f3d0; }
-.daily-stat-body { flex: 1; min-width: 0; }
-.daily-stat-head { display: flex; flex-direction: column; align-items: flex-start; gap: 1px; margin-bottom: 5px; }
-.daily-stat-head strong { font-size: 15px; line-height: 1.2; }
+.daily-progress-bar-row .mini-track { flex: 1; }
 
 .mini-track {
   height: 7px;
   border-radius: 999px;
-  background: rgba(22, 38, 63, 0.1);
+  background: rgba(23, 50, 77, 0.09);
   overflow: hidden;
 }
 .mini-track span {
@@ -347,9 +350,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
 .skill-meters {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 12px;
-  padding-top: 6px;
-  border-top: 1px dashed var(--line);
+  gap: 14px;
 }
 .skill-meter-head {
   display: flex;
@@ -359,142 +360,70 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
   font-weight: 700;
   margin-bottom: 5px;
 }
-.skill-meter-head strong { color: var(--ink); font-size: 12px; }
 
-/* Today Quest Launch Card */
-.today-quest-card {
-  background: linear-gradient(145deg, #0f172a 0%, #1e3a5f 55%, #0f766e 100%);
-  color: #fff;
-  border-color: #1e3a5f;
+/* Clean Hero Quest Card */
+.hero-quest {
+  background: var(--card);
+  border: 1.5px solid var(--line);
+  border-radius: 26px;
+  padding: 24px 28px;
+  margin-bottom: 30px;
+  box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 14px;
-  position: relative;
-  overflow: hidden;
-}
-.today-quest-card::after {
-  content: "";
-  position: absolute;
-  width: 220px;
-  height: 220px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(251, 191, 36, 0.22), transparent 70%);
-  top: -70px;
-  right: -60px;
-  pointer-events: none;
-}
-.today-quest-card .eyebrow { color: #fde68a; }
-.today-quest-card h1 {
-  margin: 0;
-  font-size: clamp(22px, 3vw, 28px);
-  line-height: 1.25;
-  font-weight: 800;
-}
-.quest-desc {
-  margin: 0;
-  color: rgba(255, 255, 255, 0.85);
-  font-size: 14px;
+  gap: 18px;
 }
 
-.due-badges {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-.due-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 12px;
-  border-radius: 999px;
-  font-size: 13px;
-  font-weight: 700;
-  background: rgba(255, 255, 255, 0.14);
-  border: 1px solid rgba(255, 255, 255, 0.22);
-}
-.due-chip.urgent strong { color: #fda4af; }
-.due-chip.warn strong { color: #fde68a; }
-.due-chip.ok strong { color: #6ee7b7; }
-
-.quest-launch-btn {
-  width: 100%;
-  padding: 16px 20px;
-  font-size: 17px;
-  background: linear-gradient(180deg, #fbbf24, #f59e0b);
-  color: #1e293b;
-  box-shadow: 0 6px 0 #b45309, 0 12px 24px rgba(0, 0, 0, 0.28);
-}
-.quest-launch-btn:hover:not(:disabled) {
-  box-shadow: 0 8px 0 #b45309, 0 16px 28px rgba(0, 0, 0, 0.34);
-}
-.quest-launch-btn:active:not(:disabled) {
-  box-shadow: 0 2px 0 #b45309;
-}
-
-.quick-skill-row {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 8px;
-}
-.quick-skill-btn {
-  border: 1px solid rgba(255, 255, 255, 0.24);
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
-  border-radius: 12px;
-  padding: 9px 6px;
-  font-size: 12px;
-  font-weight: 700;
-  transition: background 0.15s, transform 0.12s;
-}
-.quick-skill-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.24); transform: translateY(-2px); }
-.quick-skill-btn:disabled { opacity: 0.4; cursor: not-allowed; }
-
-/* Frontier Progress Map Card */
-.frontier-card {
-  margin-bottom: 26px;
-  background: linear-gradient(180deg, #ffffff, #fffbeb);
-  border-color: #fde68a;
-}
-.frontier-header {
+.hero-quest-top {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px;
+  gap: 10px;
   flex-wrap: wrap;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
 }
-.frontier-header h2 { margin: 0; font-size: 20px; font-weight: 800; }
-.frontier-pill {
-  padding: 6px 14px;
-  border-radius: 999px;
-  background: var(--amber-soft);
-  color: #92400e;
-  border: 1px solid #fcd34d;
+.frontier-inline-pill {
   font-size: 13px;
-  font-weight: 800;
-}
-.frontier-help {
-  margin: 8px 0 16px;
-  font-size: 14px;
+  font-weight: 700;
   color: var(--ink-soft);
 }
+.frontier-edit-btn {
+  border: 1.5px solid var(--line);
+  background: var(--paper);
+  color: var(--teal-dark);
+  border-radius: 999px;
+  padding: 5px 12px;
+  font-size: 12px;
+  font-weight: 800;
+}
+.frontier-edit-btn:hover { border-color: var(--teal); background: var(--teal-soft); }
+
+.frontier-drawer {
+  padding: 16px;
+  border-radius: 16px;
+  background: var(--paper);
+  border: 1.5px solid var(--line);
+  display: grid;
+  gap: 12px;
+}
+.frontier-help { margin: 0; font-size: 13px; color: var(--ink-soft); }
 .frontier-controls {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr)) auto;
-  gap: 12px;
-  align-items: end;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
 }
 .frontier-field {
   display: grid;
-  gap: 6px;
+  gap: 5px;
   font-size: 12px;
-  font-weight: 800;
+  font-weight: 700;
   color: var(--ink-soft);
 }
 .frontier-field select, .setup-field select {
-  padding: 11px 14px;
-  border-radius: 14px;
-  border: 2px solid var(--line);
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1.5px solid var(--line);
   background: #fff;
   color: var(--ink);
   font-weight: 700;
@@ -504,15 +433,68 @@ button:focus-visible, input:focus-visible, select:focus-visible, summary:focus-v
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 11px 14px;
-  border-radius: 14px;
-  border: 2px solid var(--line);
-  background: #fff;
   font-size: 13px;
   font-weight: 700;
+  color: var(--ink);
   cursor: pointer;
 }
-.frontier-toggle input { width: 18px; height: 18px; accent-color: var(--teal); }
+.frontier-toggle input { width: 17px; height: 17px; accent-color: var(--teal); }
+
+.hero-quest-main {
+  display: grid;
+  grid-template-columns: 1.25fr 0.9fr;
+  gap: 24px;
+  align-items: center;
+}
+.hero-quest-copy h1 {
+  margin: 4px 0 8px;
+  font-size: clamp(24px, 3.2vw, 32px);
+  line-height: 1.25;
+  font-weight: 800;
+  color: var(--ink);
+}
+.quest-desc {
+  margin: 0 0 18px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+.hero-cta-row { display: flex; gap: 10px; flex-wrap: wrap; }
+.quest-launch-btn {
+  padding: 15px 28px;
+  font-size: 16px;
+}
+
+.hero-quest-aside {
+  padding: 18px;
+  border-radius: 20px;
+  background: var(--cream);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.aside-label { font-size: 12px; font-weight: 700; color: var(--ink-soft); }
+.quick-skill-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+}
+.quick-skill-btn {
+  border: 1.5px solid var(--line);
+  background: #fff;
+  color: var(--ink);
+  border-radius: 13px;
+  padding: 10px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  transition: border-color 0.14s, transform 0.12s, background 0.14s;
+}
+.quick-skill-btn:hover:not(:disabled) {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+  color: var(--teal-dark);
+  transform: translateY(-1px);
+}
+.quick-skill-btn:disabled { opacity: 0.42; cursor: not-allowed; }
 
 /* Bookshelf */
 .section-heading {
@@ -1573,8 +1555,7 @@ footer {
 
 /* Responsive */
 @media (max-width: 920px) {
-  .quest-hero, .quiz-intro-grid { grid-template-columns: 1fr; }
-  .frontier-controls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-quest-main, .quiz-intro-grid { grid-template-columns: 1fr; }
   .word-row { grid-template-columns: 1fr 1fr; }
 }
 
@@ -1586,9 +1567,9 @@ footer {
   .brand strong { font-size: 17px; }
   .brand small { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 150px; }
   .tool-pill { padding: 7px 10px; font-size: 12px; }
-  .quest-stats-strip, .skill-meters { grid-template-columns: 1fr; }
-  .quick-skill-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .frontier-controls, .flashcard-setting-grid { grid-template-columns: 1fr; }
+  .hero-quest { padding: 18px 16px; }
+  .quest-launch-btn { width: 100%; }
+  .skill-meters, .frontier-controls, .flashcard-setting-grid { grid-template-columns: 1fr; }
   .quiz-size-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .mode-tabs { grid-template-columns: 1fr; }
   .word-row { grid-template-columns: 1fr; gap: 10px; }

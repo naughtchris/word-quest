@@ -6,7 +6,7 @@
     <meta name="description" content="WordQuest 單字探險 — 聽力、拼字、語意長期複習網站" />
     <meta name="theme-color" content="#0f766e" />
     <title>WordQuest｜單字探險</title>
-    <link rel="stylesheet" href="./styles.css" />
+    <link rel="stylesheet" href="./styles.css?v=20261213-2" />
   </head>
   <body>
     <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
@@ -21,7 +21,7 @@
           </span>
         </button>
         <div class="header-tools">
-          <button class="tool-pill" id="headerSfxButton" type="button" aria-pressed="true" title="切換遊戲音效">🔊 音效開</button>
+          <button class="tool-pill" id="headerSfxButton" type="button" aria-pressed="true" title="切換遊戲音效">🔊 音效</button>
           <details class="backup-menu" id="backupMenu">
             <summary class="tool-pill">💾 紀錄</summary>
             <div class="backup-popover">
@@ -38,123 +38,113 @@
 
       <main>
         <section id="libraryScreen" class="screen" aria-labelledby="libraryTitle">
-          <div class="quest-hero">
-            <div class="adventurer-card">
-              <div class="adventurer-top">
-                <div class="adventurer-badge" id="adventurerBadge" aria-hidden="true"></div>
-                <div class="adventurer-meta">
-                  <div class="level-row">
-                    <span class="level-pill" id="levelPill">Lv.1</span>
-                    <strong class="level-title" id="levelTitle">單字見習生</strong>
-                  </div>
-                  <div class="xp-bar-wrap">
-                    <div class="xp-track"><span id="xpBarFill" style="width:0%"></span></div>
-                    <small id="xpLabel">0 XP · 距離升級還差 120 XP</small>
-                  </div>
-                </div>
-              </div>
-
-              <div class="quest-stats-strip">
-                <div class="stat-pill streak-pill">
-                  <span class="stat-icon" aria-hidden="true">🔥</span>
-                  <div>
-                    <strong id="streakCount">0 天</strong>
-                    <small>連續探險</small>
-                  </div>
-                </div>
-                <div class="stat-pill daily-pill">
-                  <span class="stat-icon" aria-hidden="true">🎯</span>
-                  <div class="daily-stat-body">
-                    <div class="daily-stat-head">
-                      <strong id="dailyGoalText">0 / 15 題</strong>
-                      <small>今日目標</small>
-                    </div>
-                    <div class="mini-track"><span id="dailyGoalFill" style="width:0%"></span></div>
-                  </div>
-                </div>
-                <div class="stat-pill pool-pill">
-                  <span class="stat-icon" aria-hidden="true">📚</span>
-                  <div>
-                    <strong id="totalWordCount">—</strong>
-                    <small>總題庫</small>
-                  </div>
-                </div>
-              </div>
-
-              <div class="skill-meters" aria-label="三項能力熟練度">
-                <div class="skill-meter">
-                  <div class="skill-meter-head"><span>🎧 聽力</span><strong id="skillListeningVal">尚無紀錄</strong></div>
-                  <div class="mini-track listening"><span id="skillListeningBar" style="width:0%"></span></div>
-                </div>
-                <div class="skill-meter">
-                  <div class="skill-meter-head"><span>⌨️ 拼字</span><strong id="skillSpellingVal">尚無紀錄</strong></div>
-                  <div class="mini-track spelling"><span id="skillSpellingBar" style="width:0%"></span></div>
-                </div>
-                <div class="skill-meter">
-                  <div class="skill-meter-head"><span>💡 語意</span><strong id="skillMeaningVal">尚無紀錄</strong></div>
-                  <div class="mini-track meaning"><span id="skillMeaningBar" style="width:0%"></span></div>
-                </div>
-              </div>
-            </div>
-
-            <div class="today-quest-card" id="todayQuestCard">
-              <p class="eyebrow">DAILY ADVENTURE</p>
-              <h1 id="libraryTitle">今天的單字探險準備好了！</h1>
-              <p class="quest-desc" id="dailyQuestSummary">設定目前學到的進度，系統會自動複習這之前的單字。</p>
-              <div class="due-badges" id="dueBadges">
-                <span class="due-chip urgent">到期複習 <strong id="dueCountVal">0</strong></span>
-                <span class="due-chip warn">待加強 <strong id="reviewCountVal">0</strong></span>
-                <span class="due-chip ok">已學複習池 <strong id="frontierCountVal">0</strong></span>
-              </div>
-              <button class="primary-button quest-launch-btn" id="startDailyQuestButton" type="button">
-                🚀 開始今日探險（15 題）
-              </button>
-              <div class="quick-skill-row" aria-label="進度以前快速特訓">
-                <button class="quick-skill-btn listening" data-quick-focus="listening" type="button">🎧 聽力特訓</button>
-                <button class="quick-skill-btn spelling" data-quick-focus="spelling" type="button">⌨️ 拼字特訓</button>
-                <button class="quick-skill-btn meaning" data-quick-focus="meaning" type="button">💡 語意特訓</button>
-                <button class="quick-skill-btn flash" id="quickFrontierFlashButton" type="button">🃏 純聽力閃卡</button>
-              </div>
+          <!-- Compact Adventurer Status Bar (click to view skill stats) -->
+          <div class="status-strip">
+            <button class="status-profile-btn" id="openStatsButton" type="button" aria-expanded="false" aria-controls="statsDrawer">
+              <span class="adventurer-badge-sm" id="adventurerBadge" aria-hidden="true"></span>
+              <span class="status-level-info">
+                <span class="level-line">
+                  <span class="level-pill" id="levelPill">Lv.1</span>
+                  <strong id="levelTitle">單字見習生</strong>
+                </span>
+                <span class="xp-track-sm"><span id="xpBarFill" style="width:0%"></span></span>
+              </span>
+            </button>
+            <div class="status-chips">
+              <span class="mini-stat-chip streak" title="連續複習天數">🔥 <strong id="streakCount">0 天</strong></span>
+              <span class="mini-stat-chip goal" title="今日目標進度">🎯 <strong id="dailyGoalText">0 / 15</strong></span>
+              <button class="text-button stats-toggle-link" id="statsDetailToggle" type="button">能力報告 ▾</button>
             </div>
           </div>
 
-          <section class="frontier-card" id="frontierCard" aria-labelledby="frontierHeading">
-            <div class="frontier-header">
-              <div>
-                <p class="eyebrow">MY PROGRESS MAP</p>
-                <h2 id="frontierHeading">📍 我現在學到哪裡了？</h2>
-              </div>
-              <span class="frontier-pill" id="frontierScopeBadge">尚未設定進度</span>
+          <!-- Expandable Skill Stats Drawer (hidden by default) -->
+          <section class="collapsible-drawer" id="statsDrawer" hidden aria-label="能力與學習統計">
+            <div class="drawer-head">
+              <small id="xpLabel">0 XP · 距離 Lv.2 還差 120 XP</small>
+              <small>總題庫 <strong id="totalWordCount">—</strong> 字 · 到期 <strong id="dueCountVal">0</strong> · 待加強 <strong id="reviewCountVal">0</strong></small>
             </div>
-            <p class="frontier-help">設定目前課堂進度後，「今日探險」與上方快速特訓會自動以<strong>這個進度以前</strong>學過的單字為主，幫助你不斷複習舊內容。</p>
-            <div class="frontier-controls">
-              <label class="frontier-field">
-                <span>目前教材</span>
-                <select id="frontierBook"></select>
-              </label>
-              <label class="frontier-field">
-                <span>目前學期</span>
-                <select id="frontierSemester"></select>
-              </label>
-              <label class="frontier-field">
-                <span>目前課次</span>
-                <select id="frontierClass"></select>
-              </label>
+            <div class="skill-meters">
+              <div class="skill-meter">
+                <div class="skill-meter-head"><span>🎧 聽力</span><strong id="skillListeningVal">尚無紀錄</strong></div>
+                <div class="mini-track listening"><span id="skillListeningBar" style="width:0%"></span></div>
+              </div>
+              <div class="skill-meter">
+                <div class="skill-meter-head"><span>⌨️ 拼字</span><strong id="skillSpellingVal">尚無紀錄</strong></div>
+                <div class="mini-track spelling"><span id="skillSpellingBar" style="width:0%"></span></div>
+              </div>
+              <div class="skill-meter">
+                <div class="skill-meter-head"><span>💡 語意</span><strong id="skillMeaningVal">尚無紀錄</strong></div>
+                <div class="mini-track meaning"><span id="skillMeaningBar" style="width:0%"></span></div>
+              </div>
+            </div>
+            <div class="daily-progress-bar-row">
+              <span>今日目標進度</span>
+              <div class="mini-track"><span id="dailyGoalFill" style="width:0%"></span></div>
+            </div>
+          </section>
+
+          <!-- Clean Hero Quest Card -->
+          <div class="hero-quest">
+            <div class="hero-quest-top">
+              <span class="frontier-inline-pill" id="frontierScopeBadge">📍 尚未設定進度</span>
+              <button class="frontier-edit-btn" id="toggleFrontierButton" type="button" aria-expanded="false" aria-controls="frontierDrawer">調整進度 ▾</button>
+            </div>
+
+            <!-- Collapsible Frontier Progress Settings (hidden by default) -->
+            <div class="frontier-drawer" id="frontierDrawer" hidden>
+              <p class="frontier-help">設定目前課堂學到的位置，今日探險只會複習<strong>這個進度以前</strong>的單字：</p>
+              <div class="frontier-controls">
+                <label class="frontier-field">
+                  <span>目前教材</span>
+                  <select id="frontierBook"></select>
+                </label>
+                <label class="frontier-field">
+                  <span>目前學期</span>
+                  <select id="frontierSemester"></select>
+                </label>
+                <label class="frontier-field">
+                  <span>目前課次</span>
+                  <select id="frontierClass"></select>
+                </label>
+              </div>
               <label class="frontier-toggle">
                 <input id="frontierIncludeEarlier" type="checkbox" checked />
                 <span>一併複習更早冊數的舊單字</span>
               </label>
             </div>
-          </section>
 
+            <div class="hero-quest-main">
+              <div class="hero-quest-copy">
+                <p class="eyebrow">TODAY'S QUEST</p>
+                <h1 id="libraryTitle">今天的單字探險準備好了！</h1>
+                <p class="quest-desc" id="dailyQuestSummary">從目前進度以前的單字中，智慧抽出最需要複習的內容。</p>
+                <div class="hero-cta-row">
+                  <button class="primary-button quest-launch-btn" id="startDailyQuestButton" type="button">
+                    🚀 開始今日探險（15 題）
+                  </button>
+                </div>
+              </div>
+              <div class="hero-quest-aside" aria-label="快速特訓">
+                <span class="aside-label">或選擇單項特訓（進度以前 <strong id="frontierCountVal">0</strong> 字）</span>
+                <div class="quick-skill-row">
+                  <button class="quick-skill-btn" data-quick-focus="listening" type="button">🎧 聽力</button>
+                  <button class="quick-skill-btn" data-quick-focus="spelling" type="button">⌨️ 拼字</button>
+                  <button class="quick-skill-btn" data-quick-focus="meaning" type="button">💡 語意</button>
+                  <button class="quick-skill-btn" id="quickFrontierFlashButton" type="button">🃏 純聽力閃卡</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Clean Bookshelf -->
           <div class="section-heading">
             <div>
               <p class="eyebrow">BOOKSHELF</p>
-              <h2>自選教材與關卡書架</h2>
+              <h2>選擇教材自訂複習</h2>
             </div>
             <div class="bookshelf-actions">
-              <p id="selectionSummary">點選教材卡片可自訂範圍複習</p>
-              <button class="text-button" id="selectAllButton" type="button">一次選擇全部</button>
+              <p id="selectionSummary">點選教材卡片可自訂範圍</p>
+              <button class="text-button" id="selectAllButton" type="button">全選</button>
               <button class="primary-button compact-btn" id="startStudyButton" type="button" disabled>進入所選教材</button>
             </div>
           </div>
@@ -162,10 +152,7 @@
 
           <aside class="privacy-note">
             <span aria-hidden="true">🛡️</span>
-            <div>
-              <strong>不需登入，純靜態瀏覽器運作</strong>
-              <p>所有等級、XP、熟悉度與複習排程只保存在這台裝置中，也可隨時由右上角「紀錄」匯出備份。</p>
-            </div>
+            <span>不需登入，所有進度保存在本機瀏覽器，可隨時由右上角「紀錄」匯出備份。</span>
           </aside>
         </section>
 
@@ -184,14 +171,14 @@
           </div>
 
           <nav class="mode-tabs" aria-label="學習模式">
-            <button class="mode-tab is-active" data-mode="review" type="button"><span>01</span>📖 單字複習</button>
-            <button class="mode-tab" data-mode="flashcards" type="button"><span>02</span>🃏 閃卡練習</button>
-            <button class="mode-tab" data-mode="quiz" type="button"><span>03</span>⚔️ 闖關測驗</button>
+            <button class="mode-tab is-active" data-mode="review" type="button"><span>01</span>單字複習</button>
+            <button class="mode-tab" data-mode="flashcards" type="button"><span>02</span>閃卡練習</button>
+            <button class="mode-tab" data-mode="quiz" type="button"><span>03</span>闖關測驗</button>
           </nav>
 
           <details class="filter-panel">
             <summary>
-              <span>🎯 細部調整每份教材（學期 / 單元 / 課次）</span>
+              <span>調整學期、單元與課次</span>
               <span id="filterSummary">全部教材內容</span>
             </summary>
             <div id="filterGroups" class="filter-groups"></div>
@@ -269,7 +256,7 @@
               <div class="panel-heading">
                 <div>
                   <p class="eyebrow">QUEST QUIZ</p>
-                  <h2 id="quizHeading">選擇關卡模式，開始挑戰！</h2>
+                  <h2 id="quizHeading">選擇關卡模式，開始挑戰</h2>
                 </div>
               </div>
               <div class="quiz-intro-grid">
@@ -300,7 +287,6 @@
                   <div class="quiz-audio-row">
                     <label class="quiz-speech-setting" id="quizSpeechSetting">
                       <input id="quizSpeechToggle" type="checkbox" checked />
-                      <span class="toggle-track" aria-hidden="true"><span></span></span>
                       <span>
                         <strong>加入發音題</strong>
                         <small>混合聽音選英、聽英選中與英文聽寫</small>
@@ -430,8 +416,8 @@
     </div>
 
     <div id="toast" class="toast" role="status" aria-live="polite"></div>
-    <script src="./vocabulary-data.js"></script>
-    <script src="./learning-engine.js"></script>
-    <script src="./app.js"></script>
+    <script src="./vocabulary-data.js?v=20261213-2"></script>
+    <script src="./learning-engine.js?v=20261213-2"></script>
+    <script src="./app.js?v=20261213-2"></script>
   </body>
 </html>

@@ -304,7 +304,7 @@
 
   function syncSfxUI() {
     const on = state.progress.settings.sfxEnabled;
-    $("headerSfxButton").textContent = on ? "🔊 音效開" : "🔇 靜音";
+    $("headerSfxButton").textContent = on ? "🔊 音效" : "🔇 靜音";
     $("headerSfxButton").setAttribute("aria-pressed", String(on));
     $("focusSfxButton").textContent = on ? "🔊" : "🔇";
   }
@@ -343,7 +343,7 @@
     $("frontierIncludeEarlier").checked = state.progress.frontier.includeEarlierBooks;
 
     const pool = frontierWords();
-    $("frontierScopeBadge").textContent = `${currentBook.title} · ${semesterLabel(currentSem)} · ${classLabel(currentCls)} 以前（${pool.length} 字）`;
+    $("frontierScopeBadge").textContent = `📍 目前進度：${currentBook.title} · ${semesterLabel(currentSem)} · ${classLabel(currentCls)} 以前（${pool.length} 字）`;
   }
 
   function renderLibrary() {
@@ -363,7 +363,7 @@
       : `${lvl.xp} XP · 距離 Lv.${lvl.level + 1} 還差 ${lvl.xpToNext} XP`;
 
     $("streakCount").textContent = `${profile.streakDays} 天`;
-    $("dailyGoalText").textContent = `${profile.todayCount} / ${profile.dailyGoal} 題`;
+    $("dailyGoalText").textContent = `${profile.todayCount} / ${profile.dailyGoal}`;
     $("dailyGoalFill").style.width = `${Math.min(100, Math.round((profile.todayCount / profile.dailyGoal) * 100))}%`;
     $("totalWordCount").textContent = allWords.length.toLocaleString("zh-TW");
 
@@ -425,17 +425,11 @@
             <span class="book-cover" aria-hidden="true">${escapeHtml(number)}</span>
             <span class="book-info">
               <h3>${escapeHtml(book.title)}</h3>
-              <p>${book.words.length} 筆 · ${escapeHtml(semesters.map(semesterLabel).join(" / "))}</p>
+              <p>${book.words.length} 字 · ${escapeHtml(semesters.map(semesterLabel).join(" / "))}${pct > 0 ? ` · 熟練 ${pct}%` : ""}</p>
             </span>
             <span class="book-check" aria-hidden="true">✓</span>
           </div>
-          <div class="book-footer">
-            <div class="book-status-row">
-              <span class="book-badge ${isAhead ? "ahead" : "unlocked"}">${isAhead ? "尚未學到（可預習）" : "已解鎖複習池"}</span>
-              <span>熟練 ${mastered}/${book.words.length}（${pct}%）</span>
-            </div>
-            <div class="mini-track"><span style="width:${pct}%"></span></div>
-          </div>
+          ${pct > 0 ? `<div class="mini-track"><span style="width:${pct}%"></span></div>` : ""}
         </button>`;
     }).join("");
 
@@ -1431,6 +1425,24 @@
   }
 
   /* Event Bindings */
+  const toggleStatsDrawer = () => {
+    const drawer = $("statsDrawer");
+    const open = drawer.hidden;
+    drawer.hidden = !open;
+    $("openStatsButton").setAttribute("aria-expanded", String(open));
+    $("statsDetailToggle").textContent = open ? "收起 ▴" : "能力報告 ▾";
+  };
+  $("openStatsButton").addEventListener("click", toggleStatsDrawer);
+  $("statsDetailToggle").addEventListener("click", toggleStatsDrawer);
+
+  $("toggleFrontierButton").addEventListener("click", () => {
+    const drawer = $("frontierDrawer");
+    const open = drawer.hidden;
+    drawer.hidden = !open;
+    $("toggleFrontierButton").setAttribute("aria-expanded", String(open));
+    $("toggleFrontierButton").textContent = open ? "完成 ▴" : "調整進度 ▾";
+  });
+
   $("frontierBook").addEventListener("change", (e) => {
     const book = orderedBooks.find((b) => b.id === e.target.value);
     if (!book) return;
